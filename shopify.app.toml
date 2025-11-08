@@ -1,0 +1,35 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "a26c0b995b3bb8d47ef6ff3fee2f07ca"
+name = "Store Backup"
+handle = "store-backup-3"
+application_url = "https://floral-tend-pgp-blade.trycloudflare.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_inventory,read_orders,read_products,read_discounts,read_metaobjects,read_metaobject_definitions,read_locations,read_fulfillments,read_files,customer_read_customers,read_customers"
+
+[auth]
+redirect_urls = [
+  "https://floral-tend-pgp-blade.trycloudflare.com/auth/callback",
+  "https://floral-tend-pgp-blade.trycloudflare.com/auth/shopify/callback",
+  "https://floral-tend-pgp-blade.trycloudflare.com/api/auth/callback"
+]
+
+[pos]
+embedded = false
